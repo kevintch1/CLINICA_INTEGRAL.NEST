@@ -8,6 +8,7 @@ import { MedicosModule } from './medicos/medicos.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
+import { CitasModule } from './citas/citas.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -22,6 +23,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PacientesModule,
     MedicosModule,
     AuthModule,
+    CitasModule,
   ],
   controllers: [AppController],
   providers: [
