@@ -15,9 +15,9 @@ import { CreatePacienteDto } from './dto/create-paciente.dto.js';
 import { UpdatePacienteDto } from './dto/update-paciente.dto.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
-import { ApiBearerAuth } from '@nestjs/swagger';
-
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 @ApiBearerAuth()
+@ApiTags('Pacientes')
 @UseGuards(RolesGuard)
 @Roles('RECEPCIONISTA')
 @Controller('pacientes')
@@ -25,11 +25,13 @@ export class PacientesController {
     constructor(private readonly pacientesService: PacientesService) { }
 
     @Get()
+    @ApiOperation({ summary: 'Lista todos los pacientes' })
     findAll() {
         return this.pacientesService.findAll();
     }
 
     @Get(':id')
+    @ApiOperation({ summary: 'Busca un paciente por ID' })
     async findOne(@Param('id') id: string) {
         const paciente = await this.pacientesService.findOne(Number(id));
 
@@ -41,12 +43,14 @@ export class PacientesController {
     }
 
     @Post()
+    @ApiOperation({ summary: 'Registra un nuevo paciente' })
     create(@Body() datos: CreatePacienteDto) {
         return this.pacientesService.create(datos);
     }
 
 
     @Put(':id')
+    @ApiOperation({ summary: 'Actualiza los datos de un paciente' })
     update(
         @Param('id') id: string,
         @Body() datos: UpdatePacienteDto
@@ -56,6 +60,7 @@ export class PacientesController {
     }
 
     @Delete(':id')
+    @ApiOperation({ summary: 'Elimina un paciente' })
     async remove(@Param('id') id: string) {
         const paciente = await this.pacientesService.findOne(Number(id));
 
