@@ -5,11 +5,19 @@ import { AppModule, ObserveInstrument } from './app.module.js';
 import { PrismaExceptionFilter } from './prisma/prisma-exception.filter.js';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { LoggingInterceptor } from './common/logging.interceptor.js';
+import { ConfigModule } from '@nestjs/config'
+import { ConfigService } from '@nestjs/config';
+import Joi from 'joi'
+import { EnvVars } from './config/env.validation.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
+  const configService = app.get(ConfigService<EnvVars, true>);
+
+
+  const port = configService.get('PORT', { infer: true });
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -32,6 +40,6 @@ async function bootstrap() {
 
   SwaggerModule.setup('api/docs', app, document);
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(port);
 }
 await bootstrap();
