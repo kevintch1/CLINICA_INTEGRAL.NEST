@@ -124,3 +124,46 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+## Clínica Salud Integral — Documentación técnica
+
+API REST desarrollada con NestJS, TypeScript, Prisma y PostgreSQL para la gestión de pacientes, médicos, autenticación y citas médicas.
+
+### Pipeline de una petición POST /citas
+
+El recorrido de una petición dentro de NestJS es el siguiente:
+
+1. **JwtAuthGuard:** verifica que el usuario tenga un token válido.
+2. **RolesGuard:** comprueba que el rol del usuario tenga permiso para acceder al endpoint.
+3. **LoggingInterceptor:** comienza a medir el tiempo de ejecución de la petición.
+4. **ValidationPipe:** valida y transforma los datos recibidos según el DTO.
+5. **CitasController:** recibe la petición y llama al servicio correspondiente.
+6. **CitasService:** ejecuta la lógica de negocio y utiliza PacientesService para comprobar que el paciente exista.
+7. **Prisma:** realiza la operación en la base de datos PostgreSQL.
+8. **PrismaExceptionFilter:** transforma los errores de Prisma en respuestas HTTP adecuadas, por ejemplo, un registro no encontrado.
+9. **LoggingInterceptor:** registra el método HTTP, la ruta y el tiempo de ejecución.
+
+**Resumen:** los Guards protegen las rutas, los Interceptors observan la ejecución, los Pipes validan los datos, los Controllers reciben las peticiones, los Services ejecutan la lógica de negocio y los Filters manejan excepciones.
+
+### Tecnologías utilizadas
+
+- NestJS y TypeScript.
+- PostgreSQL y Prisma ORM.
+- JWT para autenticación.
+- Guards para autorización por roles.
+- DTOs y ValidationPipe para validación.
+- Swagger para documentación de endpoints.
+- LoggingInterceptor para registrar las peticiones HTTP.
+
+### Documentación de la API
+
+Con el servidor iniciado, visitar:
+
+`http://localhost:3000/api/docs`
+
+### Configuración del proyecto
+
+1. Instalar dependencias con `pnpm install`.
+2. Configurar las variables de entorno usando `.env.example` como referencia.
+3. Ejecutar las migraciones de Prisma según la configuración del proyecto.
+4. Iniciar el servidor con `pnpm run start:dev`.
